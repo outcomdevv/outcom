@@ -132,7 +132,7 @@ export default function AfterProtect({ info, keyColumn, flow, connectFrom, syste
             <div className="cx-code"><code>{mcpUrl(info.url)}</code><button type="button" className="simple-secondary" onClick={() => copy("mcp", mcpUrl(info.url))}>{copied === "mcp" ? "Copied ✓" : "Copy address"}</button></div>
             <div className="cx-code"><code>{mcpConfigJson(info.url)}</code><button type="button" className="simple-secondary" onClick={() => copy("mcpjson", mcpConfigJson(info.url))}>{copied === "mcpjson" ? "Copied ✓" : "Copy config"}</button></div>
           </details>
-          <p className="cx-hint">Outcom will show “Evidence reported by your workflow”. It judges what your automation saw. It does not read {reportedStep ? `“${reportedStep}”` : "the app"} itself.</p>
+          <p className="cx-hint">Outcom records this as workflow-reported evidence only. It will show UNKNOWN until a native read-only connection independently checks {reportedStep ? `“${reportedStep}”` : "the destination app"}.</p>
         </li>
         </>) : info.provider === "n8n" ? (<>
         <li>
@@ -186,13 +186,13 @@ export default function AfterProtect({ info, keyColumn, flow, connectFrom, syste
           <div className="cx-g-head"><span className="cx-g-n">3</span><b>Check that it works</b></div>
           <div className="cx-status"><span className={`cx-dot ${received ? "on" : "wait"}`} />
             {received ? `Got your first run · ${new Date(info.lastReceivedAt as string).toLocaleString()}` : `Waiting for a run. Run your automation once, this updates by itself.`}</div>
-          {received && <p className="cx-hint">Open your workflows to see PASS, FAIL or UNKNOWN for this run.</p>}
+          {received && <p className="cx-hint">Open your workflows to see the verification result. Workflow-reported evidence remains UNKNOWN until independently checked.</p>}
         </li>
       </ol>
 
       {system === "reported" ? <div className="cx-try">
         <h3>No automation to run? Try it now</h3>
-        <p className="cx-muted">Outcom sends what your read-back step would send. “Record found” should give PASS. “Record missing” should give FAIL.</p>
+        <p className="cx-muted">These test messages confirm that evidence reaches Outcom. Because the evidence is self-reported, both cases should remain UNKNOWN until independently verified.</p>
         <div className="cx-row">
           <button type="button" className="simple-primary" disabled={tryBusy} onClick={() => void tryReported(true)}>{tryBusy ? "Checking…" : "Record found"}</button>
           <button type="button" className="simple-secondary" disabled={tryBusy} onClick={() => void tryReported(false)}>Record missing</button>

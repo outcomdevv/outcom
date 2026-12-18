@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/public-check.mjs",
+    "test": "npm run test:unit && node scripts/public-check.mjs",
     "test:unit": "vitest run"
   },
   "dependencies": {

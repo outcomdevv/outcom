@@ -1,6 +1,6 @@
 // "Reported evidence": the automation itself reads the destination (with the connection it already has)
-// and tells Outcom what it saw. Outcom judges that evidence, so any app the automation can read works,
-// with no connector to build. Pure and testable.
+// and tells Outcom what it saw. This is diagnostic, workflow-reported evidence only; it must never
+// be treated as independent proof of the business outcome. Pure and testable.
 import type { DownstreamAdapter } from "@/lib/adapters/types";
 
 export type EvidenceItem = {
@@ -97,7 +97,7 @@ const ci = (fields: Record<string, unknown>, name: string) => {
   return hit === undefined ? undefined : fields[hit];
 };
 
-/** Lets the normal checks (record exists, column value, tags) read what the automation reported. */
+/** Adapter retained for diagnostics/tests only. Core outcome verification must not treat this as independent proof. */
 export class ReportedAdapter implements DownstreamAdapter {
   constructor(private readonly evidence: EvidenceItem) {}
   async getRecord(id: string) {

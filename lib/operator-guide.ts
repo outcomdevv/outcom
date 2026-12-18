@@ -19,14 +19,14 @@ WHERE THE AUTOMATION RUNS
 
 WHERE OUTCOM LOOKS
 - Google Sheets, Airtable, HubSpot (contacts only) and HighLevel: Outcom reads the system itself (independent verification).
-- Any other app: "Any other app" (pick which one: Salesforce, Pipedrive, Intercom, Notion, Coda, Supabase/PostgreSQL/MySQL, MongoDB, Google Drive, Dropbox, Slack, Microsoft Teams, Stripe, or another). There is no direct connector for these. The automation adds a read-back step that looks the record up and reports what it found. Outcom judges that report. The evidence is labelled "reported by the workflow, not independently verified". Several steps can report into the same run (same run_id).
-- AI agents: each workflow also has an MCP address (shown under "Using an AI agent instead?" in the Any other app guide). The agent calls the tool verify_outcome after a task, reporting what it read back, and gets PASS, FAIL or UNKNOWN. It is still reported evidence, not independent.
+- Any other app: "Any other app" (pick which one: Salesforce, Pipedrive, Intercom, Notion, Coda, Supabase/PostgreSQL/MySQL, MongoDB, Google Drive, Dropbox, Slack, Microsoft Teams, Stripe, or another). There is no direct connector for these. The automation can add a read-back step that looks the record up and reports what it found. Outcom stores this as diagnostic evidence only and returns UNKNOWN until a native read-only destination connection independently verifies the result. Several steps can report into the same run (same run_id).
+- AI agents: each workflow also has an MCP address (shown under "Using an AI agent instead?" in the Any other app guide). The agent calls the tool verify_outcome after a task and may submit diagnostic evidence. Workflow-reported evidence alone returns UNKNOWN; PASS or FAIL requires independent destination verification.
 - Fields whose name looks secret (password, token, api key, card number...) are stored as "[redacted]".
 - Make can also be read from an exported blueprint; n8n workflows can be read from an exported workflow. Zapier needs the paid Webhooks by Zapier step.
 
 SILENT FAILURES THAT LEAVE NO FAILED RUN (V95)
 - Watches (on a workflow's page): "No runs arrived for a while" catches a trigger or schedule that stopped; "Volume dropped" catches fewer runs or outputs than usual; "Counts do not match another workflow" compares two streams. Outcom's scheduler checks them about every 5 minutes. A new watch needs one full period before it judges. The finding closes itself when things recover.
-- Per-run checks beyond the basics: "fields filled in" (several fields at once), "number of records" (exactly one catches duplicates; needs Any other app, the workflow sends count), "written within N minutes" (a date field close to the run time), and a value compared with a field the run itself carried (for example the email typed in the form must equal the email in the CRM).
+- Per-run checks beyond the basics: "fields filled in" (several fields at once), "number of records" (destination-side count verification; workflow-reported counts alone are UNKNOWN), "written within N minutes" (a date field close to the run time), and a value compared with a field the run itself carried (for example the email typed in the form must equal the email in the CRM).
 - Connect, step 2 has starter templates: new lead, lead has a real owner, invoice or payment, email or SMS sent, booking.
 
 CHECK TYPES

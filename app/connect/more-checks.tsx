@@ -41,9 +41,9 @@ export default function MoreChecks({ system, disabled, onRequired, onCount, onFr
       <div className="cx-row cx-three">
         <select value={op} onChange={e => setOp(e.target.value as CountOperator)}>{COUNT_OPERATORS.map(o => <option key={o.id} value={o.id}>{o.text}</option>)}</select>
         <input inputMode="numeric" value={n} onChange={e => setN(e.target.value)} aria-label="Number of records" />
-        <button type="button" className="simple-secondary" disabled={disabled || !reported} onClick={() => onCount(op, Number(n))}>Add “number of records”</button>
+        <button type="button" className="simple-secondary" disabled={disabled || reported} onClick={() => onCount(op, Number(n))}>Add “number of records”</button>
       </div>
-      {!reported && <p className="cx-muted">Counting records (to catch duplicates) works with “Any other app”: the read-back step sends how many it found.</p>}
+      <p className="cx-muted">Duplicate counts from “Any other app” are currently treated as reported evidence, not independent proof. Native destination-side count verification is being developed.</p>
 
       <div className="cx-row cx-three">
         <input autoComplete="off" value={freshField} onChange={e => setFreshField(e.target.value)} placeholder="Date field · e.g. created_at" />
